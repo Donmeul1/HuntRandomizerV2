@@ -4,7 +4,11 @@ namespace HuntRandomizer.ViewModels.WeaponFamilies
 {
     public class CreateWeaponFamilyViewModel
     {
-        public CreateWeaponFamilyViewModel() { }
+        public CreateWeaponFamilyViewModel() 
+        {
+            Name = string.Empty;
+            Description = string.Empty;
+        }
 
         public CreateWeaponFamilyViewModel(string name, string description)
         {
