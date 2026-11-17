@@ -76,7 +76,7 @@ namespace HuntRandomizer.Controllers
                 }
             }
 
-            var familyToDelete = await _context.WeaponFamilies.FindAsync(id);
+            var familyToDelete = await _context.WeaponFamilies.Include(f => f.WeaponsInFamily).FirstOrDefaultAsync(f => f.Id == id);
 
             if (familyToDelete == null)
             {
@@ -91,7 +91,7 @@ namespace HuntRandomizer.Controllers
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id, bool cascadeDelete)
+        public async Task<IActionResult> DeleteConfirmed(int id, bool cascadeDeleteWeapons)
         {
             if (id <= 0)
                 return BadRequest();
@@ -101,12 +101,12 @@ namespace HuntRandomizer.Controllers
             if (family == null)
                 return NotFound();
 
-            if(family.WeaponsInFamily.Any() && !cascadeDelete)
+            if(family.WeaponsInFamily.Any() && !cascadeDeleteWeapons)
                 return RedirectToAction(nameof(Delete), new { id, responseCode = (int)ResponseCode.DeleteRestricted });
 
             try
             {
-                if(family.WeaponsInFamily.Any() && cascadeDelete)
+                if(family.WeaponsInFamily.Any() && cascadeDeleteWeapons)
                 {
                     _context.Weapons.RemoveRange(family.WeaponsInFamily);
                 }
