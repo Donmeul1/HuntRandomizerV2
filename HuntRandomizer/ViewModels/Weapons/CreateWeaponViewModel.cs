@@ -1,5 +1,6 @@
 ﻿using HuntRandomizer.Models;
 using HuntRandomizer.Models.Records;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace HuntRandomizer.ViewModels.Weapons
@@ -92,10 +93,10 @@ namespace HuntRandomizer.ViewModels.Weapons
 
         [Required]
         [Range(0, 400)]
-        public int MeleeDamageHeacy { get; set; }
+        public int MeleeDamageHeavy { get; set; }
 
         [Required(ErrorMessage = "Please make a selection.")]
-        public MeleeType? MeleeDamageHeavy { get; set; }
+        public MeleeType? MeleeTypeHeavy { get; set; }
 
         [Required]
         [Range(0, 100)]
@@ -105,9 +106,10 @@ namespace HuntRandomizer.ViewModels.Weapons
         [Range(0, 100)]
         public int StaminaCostHeacy { get; set; }
 
+        [DefaultValue(false)]
         public bool IsScarce { get; set; } = false;
 
+        [DefaultValue(false)]
         public bool CanDualwield { get; set; } = false;
-       
     }
 }
