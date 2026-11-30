@@ -104,6 +104,10 @@ namespace HuntRandomizer.ViewModels.Weapons
         [Required]
         [Range(0, 100)]
         public int StaminaCostHeacy { get; set; }
+
+        public bool IsScarce { get; set; } = false;
+
+        public bool CanDualwield { get; set; } = false;
        
     }
 }
