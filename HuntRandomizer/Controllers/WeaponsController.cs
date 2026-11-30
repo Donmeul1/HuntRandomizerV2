@@ -9,10 +9,12 @@ namespace HuntRandomizer.Controllers
     public class WeaponsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly ILogger<WeaponsController> _logger;
 
-        public WeaponsController(ApplicationDbContext db) 
+        public WeaponsController(ApplicationDbContext db, ILogger<WeaponsController> logger) 
         {
-            this._context = db;       
+            this._context = db;
+            this._logger = logger;
         }
 
 
@@ -20,6 +22,19 @@ namespace HuntRandomizer.Controllers
         {
             List<Weapon> Weapons = _context.Weapons.ToList<Weapon>();
             return View(new WeaponIndexViewModel(Weapons));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateWeaponViewModel viewModel)
+        {
+            return RedirectToAction(nameof(Index));
         }
     }
 }

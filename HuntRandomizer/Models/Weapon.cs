@@ -16,13 +16,14 @@ namespace HuntRandomizer.Models
             Stats = weaponInfo.Stats;
             SlotSize = weaponInfo.SlotSize;
             AmmoClass = weaponInfo.AmmoClass;
-            AmmoCapacity = weaponInfo.Capacity;
+            AmmoCapacity = weaponInfo.Capacity;  
             WeaponFamily = weaponFamily;
 
             AmmoOptions = new List<AmmoOption>();
         }
 
         public int WeaponFamilyId { get; protected set; }
+
         public WeaponFamily WeaponFamily { get; protected set; } = null!; 
 
         public WeaponStats Stats { get; protected set; } = null!;
