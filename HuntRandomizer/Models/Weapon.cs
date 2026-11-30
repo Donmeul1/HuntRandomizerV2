@@ -34,6 +34,10 @@ namespace HuntRandomizer.Models
 
         public AmmoCapacity AmmoCapacity { get; protected set; } = null!;
 
+        public bool IsScarce { get; set; } = false;
+
+        public bool CanDualwield { get; set; } = false;
+
         public ICollection<AmmoOption> AmmoOptions { get; protected set; }
 
         public void AddAmmoOption(AmmoAvailability availability, AmmoType ammoType, WeaponStatsOverride? statsOverride = null)
