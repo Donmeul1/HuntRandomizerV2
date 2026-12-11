@@ -391,6 +391,9 @@ namespace HuntRandomizer.Data.Migrations
                     b.Property<int?>("ThrowRange")
                         .HasColumnType("int");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Consumables");
                 });
 
@@ -416,6 +419,9 @@ namespace HuntRandomizer.Data.Migrations
                     b.Property<int?>("ThrowRange")
                         .HasColumnType("int");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Tools");
                 });
 
@@ -425,6 +431,12 @@ namespace HuntRandomizer.Data.Migrations
 
                     b.Property<byte>("AmmoClass")
                         .HasColumnType("tinyint");
+
+                    b.Property<bool>("CanDualwield")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsScarce")
+                        .HasColumnType("bit");
 
                     b.Property<byte>("SlotSize")
                         .HasColumnType("tinyint");
@@ -653,8 +665,8 @@ namespace HuntRandomizer.Data.Migrations
                             b1.Property<int>("WeaponId")
                                 .HasColumnType("int");
 
-                            b1.Property<float>("CycleTime")
-                                .HasColumnType("real")
+                            b1.Property<double>("CycleTime")
+                                .HasColumnType("float")
                                 .HasColumnName("CycleTime");
 
                             b1.Property<int>("Damage")

@@ -1,5 +1,5 @@
 ﻿using HuntRandomizer.Models.Records;
-using Microsoft.EntityFrameworkCore;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {
@@ -49,25 +49,5 @@ namespace HuntRandomizer.Models
 
             AmmoOptions.Add(new AmmoOption(availability, this, ammoType, statsOverride));
         }
-    }
-
-    public enum SlotSize : byte
-    {
-        Size1 = 1, 
-        Size2 = 2,
-        Size3 = 3,
-        Size4 = 4,
-        Size5 = 5
-    }
-
-    public enum AmmoClass : byte
-    {
-        Compact = 1,
-        Medium = 2,
-        Long = 3,
-        SpecialLong = 4,
-        Arrow = 5,
-        Bolt = 6,
-        Harpoon = 7
     }
 }

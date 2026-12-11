@@ -5,7 +5,7 @@
 <div class="container" id="InnerContainer">
     <div class="row">
         <div class="col-12">
-            <h1>hunt: Showdown 1896 loadout randomizer</h1>
+            <h1>Hunt: Showdown 1896 loadout randomizer</h1>
         </div>
     </div>
     <div class="row">
@@ -18,7 +18,7 @@
     </div>
     <div class="row">
         <div class="col-12">
-            <div class="card bg-danger">
+            <div class="card bg-danger-subtle border-danger-subtle text-danger-emphasis">
                 <div class="card-header">
                     Warning
                 </div>
@@ -28,6 +28,7 @@
             </div>
         </div>
     </div>
+    <br />
     <div class="row">
         <div class="col-12">
             <h2>Website management section (in progress)</h2>
@@ -36,15 +37,39 @@
 
     <div class="row">
         <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h3>Weapon families</h3>
+            <div class="card bg-body-tertiary">
+                <div class="card-header bg-secondary-subtle">
+                    <h3>Management dashboard</h3>
                 </div>
                 <div class="card-body">
-                    <p>
-                        This section allows to add, see, or remove weapon families. Every weapon belongs to a family. 
-                    </p>
-                    <a asp-action="Index" asp-controller="WeaponFamilies" class="btn btn-info">Weapon families</a>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-header">
+                                    <h4>Weapons</h4>
+                                </div>
+                                <div class="card-body">
+                                    View, create, edit or delete weapons. 
+                                </div>
+                                <div class="card-footer">
+                                    <a asp-action="Index" asp-controller="Weapons" class="btn btn-outline-primary">Manage &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-header">
+                                    <h4>Weapon families</h4>
+                                </div>
+                                <div class="card-body">
+                                    View, create, edit or delete weapon families.
+                                </div>
+                                <div class="card-footer">
+                                    <a asp-action="Index" asp-controller="WeaponFamilies" class="btn btn-outline-primary">Manage &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

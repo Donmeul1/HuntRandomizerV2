@@ -1,4 +1,5 @@
 ﻿using HuntRandomizer.Models.Records;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {
@@ -91,18 +92,5 @@ namespace HuntRandomizer.Models
         }
 
         #endregion
-    }
-    public enum ItemType : byte
-    {
-        Weapon = 1,
-        Tool = 2,
-        Consumable = 3
-    }
-
-    public enum MeleeType : byte
-    {
-        Blunt = 1,
-        Piercing = 2,
-        Rending = 3
     }
 }

@@ -1,5 +1,5 @@
 ﻿using HuntRandomizer.Models.Records;
-using Microsoft.Identity.Client;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {

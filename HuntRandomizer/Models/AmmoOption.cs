@@ -1,4 +1,5 @@
 ﻿using HuntRandomizer.Models.Records;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {
@@ -34,12 +35,5 @@ namespace HuntRandomizer.Models
         {
             return Weapon.Stats.ApplyOverride(StatsOverride);
         }
-    }
-
-    public enum AmmoAvailability : byte
-    {
-        Default = 1,
-        Buyable = 2,
-        Scarce = 3
     }
 }

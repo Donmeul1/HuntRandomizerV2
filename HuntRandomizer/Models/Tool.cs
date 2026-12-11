@@ -1,4 +1,5 @@
 ﻿using HuntRandomizer.Models.Records;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {

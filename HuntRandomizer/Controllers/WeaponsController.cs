@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using HuntRandomizer.Data;
-using HuntRandomizer.Models;
 using HuntRandomizer.ViewModels.Weapons;
 
 namespace HuntRandomizer.Controllers
@@ -17,22 +16,21 @@ namespace HuntRandomizer.Controllers
             this._logger = logger;
         }
 
-
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
-            List<Weapon> Weapons = _context.Weapons.ToList<Weapon>();
-            return View(new WeaponIndexViewModel(Weapons));
+            return View(new WeaponIndexViewModel(await _context.Weapons.ToListAsync()));
         }
 
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            return View();
+            return View(new CreateWeaponViewModel(await _context.WeaponFamilies.ToListAsync()));
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateWeaponViewModel viewModel)
+        public async Task<IActionResult> Create(CreateWeaponViewModel model)
         {
             return RedirectToAction(nameof(Index));
         }
