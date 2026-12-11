@@ -2,6 +2,7 @@
 using HuntRandomizer.Data;
 using HuntRandomizer.Models;
 using HuntRandomizer.Models.Records;
+using HuntRandomizer.Models.Enums;
 using HuntRandomizer.ViewModels.Weapons;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,23 +22,35 @@ namespace HuntRandomizer.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(int? weaponFamilyFilter = null)
         {
-            List<Weapon> Weapons;
-            List<WeaponFamily> Families = await _context.WeaponFamilies.OrderBy(wf => wf.Name).ToListAsync();
-            
-            if(weaponFamilyFilter != null)
+            List<WeaponFamily> families = await _context.WeaponFamilies.OrderBy(wf => wf.Name).ToListAsync();
+
+            var query = _context.Weapons.Include(w => w.WeaponFamily).AsQueryable();
+
+            if (weaponFamilyFilter.HasValue)
             {
-                Weapons = await _context.Weapons.Where(wf => wf.WeaponFamilyId == weaponFamilyFilter).ToListAsync();
-            } 
-            else
-            {
-                Weapons = await _context.Weapons.ToListAsync();
+                query = query.Where(w => w.WeaponFamilyId == weaponFamilyFilter.Value);
             }
 
-            Weapons.Add(this.GetDummyData());
+            List<Weapon> weapons = await query.OrderBy(w => w.Name).OrderBy(w => w.WeaponFamilyId).ToListAsync();
 
 
-            return View(new WeaponIndexViewModel(Weapons, Families));
+            return View(new WeaponIndexViewModel(weapons, families));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            return View(new CreateWeaponViewModel(await _context.WeaponFamilies.ToListAsync()));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateWeaponViewModel model)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+
 
         private Weapon GetDummyData()
         {
@@ -58,7 +71,7 @@ namespace HuntRandomizer.Controllers
                     AmmoClass.Long,
                     new AmmoCapacity(
                         defaultCapacity: 6,
-                        maxCapacity: 7, 
+                        maxCapacity: 7,
                         spareRounds: 10
                         )
                     ),
@@ -84,23 +97,6 @@ namespace HuntRandomizer.Controllers
             weapon.AddAmmoOption(AmmoAvailability.Default, new AmmoType("Default Long", "Default long ammo."));
 
             return weapon;
-        [HttpGet]
-        public async Task<IActionResult> Index()
-        {
-            return View(new WeaponIndexViewModel(await _context.Weapons.ToListAsync()));
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> Create()
-        {
-            return View(new CreateWeaponViewModel(await _context.WeaponFamilies.ToListAsync()));
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateWeaponViewModel model)
-        {
-            return RedirectToAction(nameof(Index));
         }
     }
 }

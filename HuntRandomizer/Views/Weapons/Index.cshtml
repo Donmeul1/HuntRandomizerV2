@@ -33,6 +33,11 @@
     }
     </div>
     <hr />
+    <div class="row">
+        <div class="col-12">
+            <a asp-action="Create" asp-controller="Weapons" class="btn btn-primary">Add new weapon</a>
+        </div>
+    </div>
     @if (Model.Weapons != null)
     {
         if (Model.Weapons.Any())
@@ -76,7 +81,7 @@
                                 </div>
                             </div>
                             <div class="card-footer">
-                                <a asp-action="Details" asp-controller="Weapons" asp- class="btn btn-dark">Details</a>
+                                <a asp-action="Details" asp-controller="Weapons" asp-route-id="@weapon.Id" class="btn btn-dark">Details</a>
                             </div>
                         </div>
                     </div>
