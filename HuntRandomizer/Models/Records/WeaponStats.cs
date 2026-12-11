@@ -13,7 +13,7 @@
             if(rateOfFire < 0)
                 throw new ArgumentOutOfRangeException(nameof(rateOfFire), "Rate of fire can not be negative.");
 
-            if (cycleTime < 0)
+            if (!double.IsFinite(cycleTime) || cycleTime < 0)
                 throw new ArgumentOutOfRangeException(nameof(cycleTime), "Cycle time can not be negative.");
 
             if (spread < 0)

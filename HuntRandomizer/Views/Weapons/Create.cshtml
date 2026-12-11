@@ -41,7 +41,7 @@
                             <div class="row text-center">
                                 <div class="col-12">
                                     <label asp-for="Description" class="form-label"></label>
-                                    <textarea asp-for="Description" class="form-control" 
+                                    <textarea asp-for="Description" class="form-control" rows="4"
                                               placeholder="Ex: Winfield made, lever-action repeating rifle. High muzzle velocity and good damage at range. Modified with a stock mounted bludgeon.">
                                     </textarea>
                                     <span asp-validation-for="Description" class="text-danger small"></span>
@@ -87,6 +87,20 @@
                                     <span asp-validation-for="Size"></span>
                                 </div>
                             </div>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <div class="form-check form-switch d-inline-block">
+                                        <input asp-for="CanDualwield" class="form-check-input" />
+                                        <label asp-for="CanDualwield" class="form-check-label"></label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check form-switch d-inline-block">
+                                        <label asp-for="IsScarce" class="form-check-label"></label>
+                                        <input asp-for="IsScarce" class="form-check-input" />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -94,7 +108,7 @@
                     <div class="card shadow-sm h-100">
                         <div class="card-header">
                             <h4>
-                                Weapon satistics
+                                Weapon statistics
                             </h4>
                         </div>
                         <div class="card-body d-flex flex-column gap-4">
@@ -107,105 +121,181 @@
                                 <div class="col-6">
                                     <label asp-for="MuzzleVelocity" class="form-label"></label>
                                     <div class="input-group">
-                                        <span class="input-group-text">m/s</span>
                                         <input asp-for="MuzzleVelocity" class="form-control text-center" type="number" min="1" max="1000" step="1" placeholder="Ex: 600"/>
+                                        <span class="input-group-text">m/s</span>
                                     </div>
-                                    <span asp-validation-for="MuzzleVelocity"></span>
+                                    <span asp-validation-for="MuzzleVelocity" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="row text-center">
                                 <div class="col-6">
                                     <label asp-for="RateOfFire" class="form-label"></label>
                                     <div class="input-group">
-                                        <span class="input-group-text">rpm</span>
                                         <input asp-for="RateOfFire" class="form-control text-center" type="number" min="1" max="100" step="1" placeholder="Ex: 23" />
+                                        <span class="input-group-text">rpm</span>
                                     </div>
-                                    <span asp-validation-for="RateOfFire"></span>
+                                    <span asp-validation-for="RateOfFire" class="text-danger small"></span>
                                 </div>
                                 <div class="col-6">
                                     <label asp-for="CycleTime" class="form-label"></label>
                                     <div class="input-group">
+                                        <input asp-for="CycleTime" class="form-control text-center" type="number" min="0.1" max="20" step="0.01" placeholder="Ex: 1.6" />
                                         <span class="input-group-text">s</span>
-                                        <input asp-for="CycleTime" class="form-control text-center" type="number" min="0.1" max="100" step="0.1" placeholder="Ex: 600" />
                                     </div>
-                                    <span asp-validation-for="CycleTime"></span>
+                                    <span asp-validation-for="CycleTime" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="row text-center">
                                 <div class="col-6">
-                                    <label></label> spread
-                                    <input />
-                                    <span></span>
+                                    <label asp-for="Spread" class="form-label"></label>
+                                    <input asp-for="Spread" class="form-control text-center" type="number" min="1" max="100" step="0.1" placeholder="Ex: 25"/>
+                                    <span asp-validation-for="Spread" class="text-danger small"></span>
                                 </div>
                                 <div class="col-6">
-                                    <label></label> sway
-                                    <input />
-                                    <span></span>
+                                    <label asp-for="Sway" class="form-label"></label>
+                                    <input asp-for="Sway" class="form-control text-center" type="number" min="1" max="200" step="0.1" placeholder="EX: 77"/>
+                                    <span asp-validation-for="Sway" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="row text-center">
                                 <div class="col-6">
-                                    <label></label> recoil
-                                    <input />
-                                    <span></span>
+                                    <label asp-for="Recoil" class="form-label"></label>
+                                    <input asp-for="Recoil" class="form-control text-center" type="number" min="1" max="50" step="0.1" placeholder="Ex: 12.5"/>
+                                    <span asp-validation-for="Recoil" class="text-danger small"></span>
                                 </div>
                                 <div class="col-6">
-                                    <label></label> reload speed
-                                    <input />
+                                    <label asp-for="ReloadSpeed" class="form-label"></label>
+                                    <div class="input-group">
+                                        <input asp-for="ReloadSpeed" class="form-control text-center" type="number" min="0.1" max="30" step="0.1" placeholder="Ex: 15.5" />
+                                        <span class="input-group-text">s</span>
+                                    </div>
+                                    <span asp-validation-for="ReloadSpeed" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-12">
+                                    <label asp-for="DropRange" class="form-label"></label>
+                                    <div class="input-group">
+                                        <input asp-for="DropRange" class="form-control text-center" type="number" min="1" max="150" step="1" placeholder="Ex: 140" />
+                                        <span class="input-group-text">m</span>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <div class="col-12">
+                                    <h4>Ammo capacity</h4>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <label asp-for="DefaultCapacity" class="form-label"></label>
+                                    <input asp-for="DefaultCapacity" class="form-control text-center" type="number" min="1" max="50" step="1" placeholder="Ex: 9" />
+                                    <span asp-validation-for="DefaultCapacity"></span>
+                                </div>
+                                <div class="col-4">
+                                    <label asp-for="MaxCapacity" class="form-label"></label>
+                                    <input asp-for="MaxCapacity" class="form-control text-center" type="number" min="1" max="50" step="1" placeholder="Ex: 10"/>
+                                    <span asp-validation-for="MaxCapacity"></span>
+                                </div>
+                                <div class="col-4">
+                                    <label asp-for="SpareRounds" class="form-label"></label>
+                                    <input asp-for="SpareRounds" class="form-control text-center" min="1" max="50" step="1" placeholder="Ex: 12"/>
                                     <span></span>
                                 </div>
                             </div>
                             <div class="row text-center">
                                 <div class="col-12">
-                                    <label></label> drop range
-                                    <input />
-                                    <span></span>
-                                </div>
-                            </div>
-                            <hr />
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <label></label> default capacity 
-                                    <input />
-                                    <span></span>
-                                </div>
-                                <div class="col-4">
-                                    <label></label> max capacity
-                                    <input />
-                                    <span></span>
-                                </div>
-                                <div class="col-4">
-                                    <label></label> reserve ammo
-                                    <input />
-                                    <span></span>
-                                </div>
-                            </div>
+                                    <details class="border rounded-3 bg-body-tertiary p-3 small">
+                                        <summary class="text-info fw-semibold">
+                                            How does ammunition capacity work?
+                                        </summary>
 
+                                        <div class="mt-3">
+                                            <p>
+                                                <strong>Default capacity:</strong>
+                                                Rounds loaded at the start of a match.
+                                            </p>
+
+                                            <p>
+                                                <strong>Maximum capacity:</strong>
+                                                Maximum rounds when fully loaded.
+                                            </p>
+
+                                            <p>
+                                                <strong>Spare rounds:</strong>
+                                                Ammunition carried in reserve.
+                                            </p>
+
+                                            <hr />
+
+                                            <p class="mb-0">
+                                                Example: Centennial — 9 default,
+                                                10 maximum and 12 spare rounds.
+                                                Displayed as <strong>9+1/12</strong>.
+                                            </p>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row g-2 m-2">
-                <div class="col-6">
+                <div class="col-12">
                     <div class="card shadow-sm">
                         <div class="card-header">
                             <h4>
-                                Melee statistics
+                                Melee & stamina statistics
                             </h4>
                         </div>
-                        <div class="card-body">
-
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="card shadow-sm">
-                        <div class="card-header">
-                            <h4>
-                                Stamina statistics
-                            </h4>
-                        </div>
-                        <div class="card-body">
+                        <div class="card-body d-flex flex-column gap-4">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <h4>Light melee</h4>
+                                    <hr />
+                                </div>
+                                <div class="col-6">
+                                    <h4>Heavy melee</h4>
+                                    <hr />
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <label asp-for="MeleeTypeLight" class="form-label"></label>
+                                    <select asp-for="MeleeTypeLight" class="form-select text-center" asp-items="Html.GetEnumSelectList<MeleeType>()"><option value="">Select a light damage type...</option></select>
+                                    <span asp-validation-for="MeleeTypeLight" class="text-danger small"></span>
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="MeleeTypeHeavy" class="form-label"></label>
+                                    <select asp-for="MeleeTypeHeavy" class="form-select text-center" asp-items="Html.GetEnumSelectList<MeleeType>()"><option value="">Select a heavy damage type...</option></select>
+                                    <span asp-validation-for="MeleeTypeHeavy" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-3">
+                                    <label asp-for="MeleeDamageLight" class="form-label"></label>
+                                    <input asp-for="MeleeDamageLight" class="form-control text-center" type="number" min="1" max="250" step="1" placeholder="Ex: 27" />
+                                    <span asp-validation-for="MeleeDamageLight" class="text-danger small"></span>
+                                </div>
+                                <div class="col-3">
+                                    <label asp-for="StaminaCostLight" class="form-label"></label>
+                                    <input asp-for="StaminaCostLight" class="form-control text-center" type="number" min="1" max="250" step="1" placeholder="Ex: 40" />
+                                    <span asp-validation-for="StaminaCostLight" class="text-danger small"></span>
+                                </div>
+                                <div class="col-3">
+                                    <label asp-for="MeleeDamageHeavy" class="form-label"></label>
+                                    <input asp-for="MeleeDamageHeavy" class="form-control text-center" type="number" min="1" max="500" step="1" placeholder="Ex: 216" />
+                                    <span asp-validation-for="MeleeDamageHeavy" class="text-danger small"></span>
+                                </div>
+                                <div class="col-3">
+                                    <label asp-for="StaminaCostHeavy" class="form-label"></label>
+                                    <input asp-for="StaminaCostHeavy" class="form-control text-center" type="number" min="1" max="500" step="1" placeholder="Ex: 40" />
+                                    <span asp-validation-for="StaminaCostHeavy" class="text-danger small"></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -213,7 +303,7 @@
             <div class="row">
                 <div class="d-flex justify-content-center gap-3 py-4">
                     <input type="submit" class="btn btn-primary btn-lg px-5" value="Create weapon"/>
-                    <a asp-action="Index" asp-controller="Weapons" class="btn btn-outline-danger btn-lg text-danger-emphasis px-5">Cancel</a>
+                    <a asp-action="Index" asp-controller="Weapons" class="btn btn-outline-secondary btn-lg text-light-emphasis px-5">Cancel</a>
                 </div>
             </div>
         </form>

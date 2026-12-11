@@ -31,7 +31,7 @@ namespace HuntRandomizer.Controllers
                 query = query.Where(w => w.WeaponFamilyId == weaponFamilyFilter.Value);
             }
 
-            List<Weapon> weapons = await query.OrderBy(w => w.Name).OrderBy(w => w.WeaponFamilyId).ToListAsync();
+            List<Weapon> weapons = await query.OrderBy(w => w.WeaponFamily.Name).ThenBy(w => w.Name).ToListAsync();
 
 
             return View(new WeaponIndexViewModel(weapons, families));
