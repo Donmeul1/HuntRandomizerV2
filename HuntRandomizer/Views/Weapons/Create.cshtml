@@ -1,0 +1,221 @@
+﻿@using HuntRandomizer.Models.Enums;
+@model CreateWeaponViewModel
+@{ViewData["Title"] = "Create weapon";}
+
+<div class="row">
+    <div class="col-12">
+        <h1>
+            @ViewData["Title"]
+        </h1>
+        <hr />
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 bg-body-tertiary rounded-3">
+        <form asp-action="Create" asp-controller="Weapons" method="post">
+            <div class="row g-2 m-2">
+                <div class="col-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header">
+                            <h4>
+                                Basic weapon information
+                            </h4>
+                        </div>
+                        <div class="card-body d-flex flex-column gap-4">
+                            <div class="row text-center">
+                                <div class="col-6 ">
+                                    <label asp-for="Name" class="form-label"></label>
+                                    <input asp-for="Name" type="text" class="form-control text-center" placeholder="Ex: Centennial Trauma"  />
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <label asp-for="Price" class="form-label"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input asp-for="Price" type="number" step="1" class="form-control text-center" placeholder="Ex: 167" />
+                                    </div>
+                                    <span asp-validation-for="Price" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row text-center">
+                                <div class="col-12">
+                                    <label asp-for="Description" class="form-label"></label>
+                                    <textarea asp-for="Description" class="form-control" 
+                                              placeholder="Ex: Winfield made, lever-action repeating rifle. High muzzle velocity and good damage at range. Modified with a stock mounted bludgeon.">
+                                    </textarea>
+                                    <span asp-validation-for="Description" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row text-center">
+                                <div class="col-12">
+                                    <label asp-for="BloodlineUnlockLevel" class="form-label"></label>
+                                    <output id="bloodLineLevel" class="d-block fs-4 fw-bold  text-primary">@Model.BloodlineUnlockLevel</output>
+                                    <input asp-for="BloodlineUnlockLevel" type="range" class="form-range" min="1" max="100" step="1" oninput="document.getElementById('bloodLineLevel').value = this.value" />
+                                    <div class="d-flex justify-content-between small text-body-secondary">
+                                        <span>level 1</span>
+                                        <span>level 100</span>
+                                    </div>
+                                    <span asp-validation-for="BloodlineUnlockLevel" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row text-center">
+                                <div class="col-12">
+                                    <label asp-for="WeaponFamilyId" class="form-label"></label>
+                                    <select asp-for="WeaponFamilyId" class="form-select text-center" asp-items="@(new SelectList(Model.WeaponFamilies, "Id", "Name"))">
+                                        <option value="">Select a weapon family</option>
+                                    </select>
+                                    <span asp-validation-for="WeaponFamilies" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <label asp-for="AmmoClass" class="form-label"></label>
+                                    <select asp-for="AmmoClass" class="form-select text-center" asp-items="Html.GetEnumSelectList<AmmoClass>()">
+                                        <option value="">Select an ammo class...</option>
+                                    </select>
+                                    <span asp-validation-for="AmmoClass"></span>
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="Size" class="form-label"></label>
+                                    <select asp-for="Size" class="form-select text-center" asp-items="Html.GetEnumSelectList<SlotSize>()">
+                                        <option value="">Select a slot size...</option>
+                                    </select>
+                                    <span asp-validation-for="Size"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header">
+                            <h4>
+                                Weapon satistics
+                            </h4>
+                        </div>
+                        <div class="card-body d-flex flex-column gap-4">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <label asp-for="Damage" class="form-label"></label> 
+                                    <input asp-for="Damage" class="form-control text-center" type="number" min="1" max="1000" step="1" placeholder="Ex: 149" />
+                                    <span asp-validation-for="Damage" class="text-danger small"></span>
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="MuzzleVelocity" class="form-label"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">m/s</span>
+                                        <input asp-for="MuzzleVelocity" class="form-control text-center" type="number" min="1" max="1000" step="1" placeholder="Ex: 600"/>
+                                    </div>
+                                    <span asp-validation-for="MuzzleVelocity"></span>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <label asp-for="RateOfFire" class="form-label"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">rpm</span>
+                                        <input asp-for="RateOfFire" class="form-control text-center" type="number" min="1" max="100" step="1" placeholder="Ex: 23" />
+                                    </div>
+                                    <span asp-validation-for="RateOfFire"></span>
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="CycleTime" class="form-label"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">s</span>
+                                        <input asp-for="CycleTime" class="form-control text-center" type="number" min="1" max="1000" step="1" placeholder="Ex: 600" />
+                                    </div>
+                                    <span asp-validation-for="CycleTime"></span>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <label></label> spread
+                                    <input />
+                                    <span></span>
+                                </div>
+                                <div class="col-6">
+                                    <label></label> sway
+                                    <input />
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <label></label> recoil
+                                    <input />
+                                    <span></span>
+                                </div>
+                                <div class="col-6">
+                                    <label></label> reload speed
+                                    <input />
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-12">
+                                    <label></label> drop range
+                                    <input />
+                                    <span></span>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <label></label> default capacity 
+                                    <input />
+                                    <span></span>
+                                </div>
+                                <div class="col-4">
+                                    <label></label> max capacity
+                                    <input />
+                                    <span></span>
+                                </div>
+                                <div class="col-4">
+                                    <label></label> reserve ammo
+                                    <input />
+                                    <span></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-2 m-2">
+                <div class="col-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <h4>
+                                Melee statistics
+                            </h4>
+                        </div>
+                        <div class="card-body">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <h4>
+                                Stamina statistics
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="d-flex justify-content-center gap-3 py-4">
+                    <input type="submit" class="btn btn-primary btn-lg px-5" value="Create weapon"/>
+                    <a asp-action="Index" asp-controller="Weapons" class="btn btn-outline-danger btn-lg text-danger-emphasis px-5">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

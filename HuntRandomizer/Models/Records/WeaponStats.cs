@@ -2,7 +2,7 @@
 {
     public sealed record WeaponStats
     {
-        public WeaponStats(int damage, int dropRange, int rateOfFire, float cycleTime, float spread, float sway, float recoil, float reloadSpeed, int muzzleVelocity)
+        public WeaponStats(int damage, int dropRange, int rateOfFire, double cycleTime, float spread, float sway, float recoil, float reloadSpeed, int muzzleVelocity)
         {
             if (damage < 0)
                 throw new ArgumentOutOfRangeException(nameof(damage), "Damage can not be negative.");
@@ -48,7 +48,7 @@
 
         public int RateOfFire { get; init; }
 
-        public float CycleTime { get; init; }
+        public double CycleTime { get; init; }
 
         public float Spread { get; init; }
 

@@ -10,10 +10,12 @@ namespace HuntRandomizer.Controllers
     public class WeaponsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly ILogger<WeaponsController> _logger;
 
-        public WeaponsController(ApplicationDbContext db) 
+        public WeaponsController(ApplicationDbContext db, ILogger<WeaponsController> logger) 
         {
-            this._context = db;       
+            this._context = db;
+            this._logger = logger;
         }
 
         [HttpGet]
@@ -82,6 +84,23 @@ namespace HuntRandomizer.Controllers
             weapon.AddAmmoOption(AmmoAvailability.Default, new AmmoType("Default Long", "Default long ammo."));
 
             return weapon;
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            return View(new WeaponIndexViewModel(await _context.Weapons.ToListAsync()));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            return View(new CreateWeaponViewModel(await _context.WeaponFamilies.ToListAsync()));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateWeaponViewModel model)
+        {
+            return RedirectToAction(nameof(Index));
         }
     }
 }

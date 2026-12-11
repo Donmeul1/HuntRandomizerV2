@@ -1,5 +1,5 @@
 ﻿using HuntRandomizer.Models.Records;
-using Microsoft.Identity.Client;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {
@@ -7,7 +7,7 @@ namespace HuntRandomizer.Models
     {
         protected Consumable() {  } //EntityFramework compliant constructor. 
 
-        public Consumable(ConsumableInfo consumableInfo, ItemInfo info, MeleeInfo meleeInfo, StaminaCost? staminaInfo) 
+        public Consumable(ConsumableInfo consumableInfo, ItemInfo info, MeleeInfo meleeInfo, StaminaCost staminaInfo) 
             : base(info, meleeInfo, ItemType.Consumable, staminaInfo)
         {
             ArgumentNullException.ThrowIfNull(consumableInfo, nameof(consumableInfo));

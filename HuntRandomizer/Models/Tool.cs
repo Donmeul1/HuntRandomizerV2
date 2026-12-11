@@ -1,11 +1,12 @@
 ﻿using HuntRandomizer.Models.Records;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {
     public class Tool : ItemBase
     {
         protected Tool() { } //EntityFramework compliant constructor.
-        public Tool(ToolInfo toolInfo, ItemInfo info, MeleeInfo meleeInfo, StaminaCost? staminaInfo = null) 
+        public Tool(ToolInfo toolInfo, ItemInfo info, MeleeInfo meleeInfo, StaminaCost staminaInfo) 
             : base(info, meleeInfo, ItemType.Tool, staminaInfo)
         {
             Charges = toolInfo.Charges;

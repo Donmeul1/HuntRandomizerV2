@@ -1,5 +1,5 @@
 ﻿using HuntRandomizer.Models.Records;
-using Microsoft.EntityFrameworkCore;
+using HuntRandomizer.Models.Enums;
 
 namespace HuntRandomizer.Models
 {
@@ -7,7 +7,7 @@ namespace HuntRandomizer.Models
     {
         protected Weapon() { AmmoOptions = new List<AmmoOption>(); }
 
-        public Weapon(WeaponInfo weaponInfo, WeaponFamily weaponFamily, ItemInfo itemInfo, MeleeInfo meleeInfo, StaminaCost? staminaInfo) 
+        public Weapon(WeaponInfo weaponInfo, WeaponFamily weaponFamily, ItemInfo itemInfo, MeleeInfo meleeInfo, StaminaCost staminaInfo) 
             : base(itemInfo, meleeInfo, ItemType.Weapon, staminaInfo)
         {
             ArgumentNullException.ThrowIfNull(weaponInfo, nameof(weaponInfo));
@@ -16,13 +16,14 @@ namespace HuntRandomizer.Models
             Stats = weaponInfo.Stats;
             SlotSize = weaponInfo.SlotSize;
             AmmoClass = weaponInfo.AmmoClass;
-            AmmoCapacity = weaponInfo.Capacity;
+            AmmoCapacity = weaponInfo.Capacity;  
             WeaponFamily = weaponFamily;
 
             AmmoOptions = new List<AmmoOption>();
         }
 
         public int WeaponFamilyId { get; protected set; }
+
         public WeaponFamily WeaponFamily { get; protected set; } = null!; 
 
         public WeaponStats Stats { get; protected set; } = null!;
@@ -32,6 +33,10 @@ namespace HuntRandomizer.Models
         public AmmoClass AmmoClass { get; protected set; }
 
         public AmmoCapacity AmmoCapacity { get; protected set; } = null!;
+
+        public bool IsScarce { get; set; } = false;
+
+        public bool CanDualwield { get; set; } = false;
 
         public ICollection<AmmoOption> AmmoOptions { get; protected set; }
 
@@ -44,25 +49,5 @@ namespace HuntRandomizer.Models
 
             AmmoOptions.Add(new AmmoOption(availability, this, ammoType, statsOverride));
         }
-    }
-
-    public enum SlotSize : byte
-    {
-        Size1 = 1, 
-        Size2 = 2,
-        Size3 = 3,
-        Size4 = 4,
-        Size5 = 5
-    }
-
-    public enum AmmoClass : byte
-    {
-        Compact = 1,
-        Medium = 2,
-        Long = 3,
-        SpecialLong = 4,
-        Arrow = 5,
-        Bolt = 6,
-        Harpoon = 7
     }
 }
