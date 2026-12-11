@@ -1,2 +1,125 @@
 ﻿@model HuntRandomizer.ViewModels.Weapons.WeaponIndexViewModel
+<div class="container text-center" id="InnerContainer">
+    <div class="row">
+        <div class="col">
+            <h1>Weapons</h1>    
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <p>
+                Filter on a weapon family:
+            </p>
+        </div>
+    </div>
+    <div class="row">
+    @if(Model.WeaponFamilies != null)
+    {
+        if(Model.WeaponFamilies.Any())
+        {
+            foreach (var wf in Model.WeaponFamilies)
+            {
+                <div class="col">
+                    <div class="card h-40">
+                        <div class="card-header">
+                            <h7 class="card-title">
+                                @wf.Name
+                            </h7>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    }
+    </div>
+    <hr />
+    @if (Model.Weapons != null)
+    {
+        if (Model.Weapons.Any())
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach(var weapon in Model.Weapons)
+                {
+                    <div class="col">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                @weapon.Name
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6">
+                                    <ul class="list-group">
+                                        <span class="badge text-dark">Cost</span>
+                                        <li class="list-group-item" title="Damage">@weapon.Cost</li>
 
+                                            @if(weapon.BloodlineUnlockLevel > 0)
+                                            {
+                                                <span class="badge text-dark">Ulock level</span>
+                                                <li class="list-group-item" title="Damage">@weapon.BloodlineUnlockLevel</li>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge text-dark">Ulock level</span>
+                                                <li class="list-group-item" title="Damage">Always unlocked.</li>
+                                            }
+                                            <span class="badge text-dark">Weapon family</span>
+                                            <li class="list-group-item" title="Damage">@weapon.WeaponFamily.Name</li>
+                                    </ul>
+                                </div>
+                                <div class="col-6">
+                                    <ul class="list-group">
+                                        <span class="badge text-dark">Ammo class</span>
+                                        <li class="list-group-item" title="Damage">@weapon.AmmoClass</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <a asp-action="Details" asp-controller="Weapons" asp- class="btn btn-dark">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+        } else
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card warning">
+                        <div class="card bg-warning">
+                            <div class="card-header">
+                                <b class="warning">Warning:</b>
+                            </div>
+                            <div class="card-body">
+                                <p>
+                                    There are currently no weapons found in the database. 
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="row">
+                <div class="col-md-12">
+                    <div class="card danger">
+                        <div class="card bg-danger">
+                            <div class="card-header">
+                                <b class="danger">Warning:</b>
+                            </div>
+                            <div class="card-body">
+                                <p>
+                                    Issue with retrieving data from database.  
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    }
+</div>
