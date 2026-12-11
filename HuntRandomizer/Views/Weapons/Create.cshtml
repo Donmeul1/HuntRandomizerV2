@@ -14,6 +14,7 @@
     <div class="col-12 bg-body-tertiary rounded-3">
         <form asp-action="Create" asp-controller="Weapons" method="post">
             <div class="row g-2 m-2">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="col-6">
                     <div class="card shadow-sm h-100">
                         <div class="card-header">
@@ -77,14 +78,14 @@
                                     <select asp-for="AmmoClass" class="form-select text-center" asp-items="Html.GetEnumSelectList<AmmoClass>()">
                                         <option value="">Select an ammo class...</option>
                                     </select>
-                                    <span asp-validation-for="AmmoClass"></span>
+                                    <span asp-validation-for="AmmoClass" class="text-danger small"></span>
                                 </div>
                                 <div class="col-6">
                                     <label asp-for="Size" class="form-label"></label>
                                     <select asp-for="Size" class="form-select text-center" asp-items="Html.GetEnumSelectList<SlotSize>()">
                                         <option value="">Select a slot size...</option>
                                     </select>
-                                    <span asp-validation-for="Size"></span>
+                                    <span asp-validation-for="Size" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="row text-center">

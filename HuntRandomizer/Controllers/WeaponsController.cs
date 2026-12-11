@@ -5,6 +5,7 @@ using HuntRandomizer.Models.Records;
 using HuntRandomizer.Models.Enums;
 using HuntRandomizer.ViewModels.Weapons;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace HuntRandomizer.Controllers
 {
@@ -45,12 +46,92 @@ namespace HuntRandomizer.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        //[Authorize]
         public async Task<IActionResult> Create(CreateWeaponViewModel model)
         {
+            if(!ModelState.IsValid)
+            {
+                model.WeaponFamilies = await GetWeaponFamilies();
+
+                return View(model);
+            }
+
+            model.Name = model.Name!.Trim();
+            model.Description = model.Description!.Trim();
+
+            if(await _context.Weapons.AnyAsync(w => w.Name == model.Name!))
+            {
+                ModelState.AddModelError(nameof(model.Name), "A weapon with that name already exists in the database.");
+                model.WeaponFamilies = await GetWeaponFamilies();
+                return View(model);
+            }
+
+            var weaponFamily = await _context.WeaponFamilies.FindAsync(model.WeaponFamilyId!.Value);
+            if(weaponFamily == null)
+            {
+                ModelState.AddModelError(nameof(model.WeaponFamilyId), "Selected weapon family does not currently exist.");
+                model.WeaponFamilies = await GetWeaponFamilies();
+                return View(model);
+            }
+
+            ItemInfo itemInfo = new ItemInfo(model.Name!, model.Description!, model.Price!.Value, model.BloodlineUnlockLevel!.Value);
+
+            WeaponStats weaponStats = new WeaponStats(
+                damage: model.Damage!.Value,
+                dropRange: model.DropRange!.Value,
+                rateOfFire: model.RateOfFire!.Value,
+                cycleTime: model.CycleTime!.Value,
+                spread: model.Spread!.Value,
+                sway: model.Sway!.Value,
+                recoil: model.Recoil!.Value,
+                reloadSpeed: model.ReloadSpeed!.Value,
+                muzzleVelocity: model.MuzzleVelocity!.Value
+            );
+
+            AmmoCapacity ammoCapacity = new AmmoCapacity(
+                defaultCapacity: model.DefaultCapacity!.Value,
+                maxCapacity: model.MaxCapacity!.Value,
+                spareRounds: model.SpareRounds!.Value
+            );
+
+            MeleeInfo meleeInfo = new MeleeInfo(
+                MeleeDamageLight: model.MeleeDamageLight!.Value,
+                MeleeTypeLight: model.MeleeTypeLight!.Value,
+                MeleeDamageHeavy: model.MeleeDamageHeavy!.Value,
+                MeleeTypeHeavy: model.MeleeTypeHeavy!.Value
+            );
+
+            StaminaCost staminaCost = new StaminaCost(StaminaCostLight: model.StaminaCostLight!.Value, StaminaCostHeavy: model.StaminaCostHeavy!.Value);
+            
+            WeaponInfo weaponInfo = new WeaponInfo(weaponStats, model.Size!.Value, model.AmmoClass!.Value, ammoCapacity);
+
+            Weapon weapon = new Weapon(weaponInfo, weaponFamily, itemInfo, meleeInfo, staminaCost, model.IsScarce, model.CanDualwield);
+
+            _context.Weapons.Add(weapon);
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch(DbUpdateException ex)
+            {
+                _logger.LogError(ex, "An error occured while adding a weapon to the database.");
+
+                ModelState.AddModelError(string.Empty, "An error occured while adding the weapon to the database. Please try again.");
+                model.WeaponFamilies = await GetWeaponFamilies();
+
+                return View(model);
+            }
+
+            TempData["SuccessMessage"] = $"Weapon {model.Name} was successfully added to the database!";
             return RedirectToAction(nameof(Index));
         }
 
 
+        private async Task<List<WeaponFamily>> GetWeaponFamilies()
+        {
+            return await _context.WeaponFamilies.OrderBy(wf => wf.Name).ToListAsync();
+        }
 
         private Weapon GetDummyData()
         {
@@ -91,7 +172,9 @@ namespace HuntRandomizer.Controllers
                     new StaminaCost(
                         StaminaCostLight: 25,
                         StaminaCostHeavy: 25
-                        )
+                        ),
+                    false,
+                    false
                     );
 
             weapon.AddAmmoOption(AmmoAvailability.Default, new AmmoType("Default Long", "Default long ammo."));

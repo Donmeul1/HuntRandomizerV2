@@ -84,7 +84,7 @@ namespace HuntRandomizer.Models
             if (String.IsNullOrWhiteSpace(info.Description))
                 throw new ArgumentException("Description cannot be empty.", nameof(info));
                 
-            if (info.Cost < 0 || info.Cost > 1250)
+            if (info.Cost < 0 || info.Cost > 1500)
                 throw new ArgumentOutOfRangeException(nameof(info), "Cost must be between 0 and 1250.");
 
             if (meleeInfo.MeleeDamageHeavy < 0 || meleeInfo.MeleeDamageLight < 0)

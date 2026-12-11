@@ -7,7 +7,7 @@ namespace HuntRandomizer.Models
     {
         protected Weapon() { AmmoOptions = new List<AmmoOption>(); }
 
-        public Weapon(WeaponInfo weaponInfo, WeaponFamily weaponFamily, ItemInfo itemInfo, MeleeInfo meleeInfo, StaminaCost staminaInfo) 
+        public Weapon(WeaponInfo weaponInfo, WeaponFamily weaponFamily, ItemInfo itemInfo, MeleeInfo meleeInfo, StaminaCost staminaInfo, bool isScarce, bool canDualWield) 
             : base(itemInfo, meleeInfo, ItemType.Weapon, staminaInfo)
         {
             ArgumentNullException.ThrowIfNull(weaponInfo, nameof(weaponInfo));
@@ -18,6 +18,8 @@ namespace HuntRandomizer.Models
             AmmoClass = weaponInfo.AmmoClass;
             AmmoCapacity = weaponInfo.Capacity;  
             WeaponFamily = weaponFamily;
+            IsScarce = isScarce;
+            CanDualwield = canDualWield;
 
             AmmoOptions = new List<AmmoOption>();
         }
